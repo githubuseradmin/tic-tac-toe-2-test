@@ -1,6 +1,13 @@
 # Tic-Tac-Toe ∞
 
-A single-file, dependency-free HTML tic-tac-toe game with a classic mode and an "Infinity" twist mode, plus an optional unbeatable bot.
+![CI](https://github.com/githubuseradmin/tic-tac-toe-2-test/actions/workflows/ci.yml/badge.svg)
+![license](https://img.shields.io/badge/license-MIT-blue)
+![built with](https://img.shields.io/badge/HTML%20·%20CSS%20·%20JS-informational)
+![demo](https://img.shields.io/badge/demo-live-success)
+
+**[▶ Live demo](https://githubuseradmin.github.io/tic-tac-toe-2-test/)**
+
+A single-file, dependency-free HTML tic-tac-toe game with a classic mode and an "Infinity" twist mode, plus an optional unbeatable (minimax) bot. Zero build step — just open `index.html`.
 
 ## Game modes
 

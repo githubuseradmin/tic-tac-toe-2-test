@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Syntax-check all standalone JavaScript files
+        run: |
+          shopt -s globstar nullglob
+          found=0
+          for f in **/*.js; do
+            case "$f" in
+              node_modules/*|*/node_modules/*) continue ;;
+            esac
+            found=1
+            echo "node --check $f"
+            node --check "$f"
+          done
+          if [ "$found" -eq 0 ]; then
+            echo "No standalone .js files to check."
+          fi
+
+      - name: Assert index.html exists and is non-empty
+        run: |
+          test -s index.html
+          echo "index.html is present and non-empty."
+
+      - name: Lint index.html (non-blocking)
+        run: npx --yes htmlhint index.html || true
